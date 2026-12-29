@@ -150,53 +150,63 @@
     ]
   },
   {
-    "objectID": "chapter_3.html#data",
-    "href": "chapter_3.html#data",
-    "title": "3  Data, Storage, Backup, Databases, Dataframes",
-    "section": "",
-    "text": "3.1.1 Numerical\n\n3.1.1.1 Discrete\n\n\n3.1.1.2 Continuous\n\n\n\n3.1.2 Non Numerical\n\n3.1.2.1 Binary\n\n\n3.1.2.2 Ordinal\n\n\n3.1.2.3 Categorical\n\n\n\n3.1.3 Dates\nParsing dates is often difficult due to difference in notation: 05/11/2026. In America, this is regarded as 11th May, whilst this is 5th November in UK. In similarity with numbers, it is recommended to use the ISO 8601 standard for dates. The most significant number is on the left.",
+    "objectID": "chapter_3.html#labelling",
+    "href": "chapter_3.html#labelling",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
+    "section": "3.2 Labelling",
+    "text": "3.2 Labelling\n\n3.2.1 Software\n\nQuPath\nlabelImg / https://github.com/HumanSignal/labelImg (simpler)",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
     ]
   },
   {
-    "objectID": "chapter_3.html#storage",
-    "href": "chapter_3.html#storage",
-    "title": "3  Data, Storage, Backup, Databases, Dataframes",
-    "section": "3.2 Storage",
-    "text": "3.2 Storage\n\n3.2.1 File names\nShould be accessible via a script, logical structure Avoid spaces!\n\n\n3.2.2 Conventions\n\n3.2.2.1 snake_case\n\n\n3.2.2.2 camelCase\n\n\n3.2.2.3 PascalCase\n\n\n3.2.2.4 Others\n\n\n3.2.2.5 Naming\n\nFunction: verb\nVariable: noun\nArgument: CAPITALS",
+    "objectID": "chapter_3.html#geojson",
+    "href": "chapter_3.html#geojson",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
+    "section": "3.3 GeoJSON",
+    "text": "3.3 GeoJSON\nFile format (open-standard), based on JSON for encoding geographic data. Rules - coordinate order: [longitude, latitude] - polygon is an array of coordinates, where the first and last are identical - supported types - Point - LineString - Polygon - MultiPoint - MultiLineString - MultiPolygon - GeometryCollection",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
     ]
   },
   {
-    "objectID": "chapter_3.html#backup",
-    "href": "chapter_3.html#backup",
-    "title": "3  Data, Storage, Backup, Databases, Dataframes",
-    "section": "3.3 Backup",
-    "text": "3.3 Backup\n\n3.3.0.1 Automated\nBest automated as manual not so reliable as you can forget!\n\n\n3.3.1 Rsync\nMethods for backup, only look at changed files\n\n\n3.3.2 RAID\nNot ideal, as in the same housing, in case of fire: all data lost.\n\n\n3.3.3 SnapRAID\n\nFormula that summarises all discs on the system.\n\n\n\n3.3.4 Off Site\nCloud or drives.\nFile size and confidentiality.",
+    "objectID": "chapter_3.html#annotation-formats",
+    "href": "chapter_3.html#annotation-formats",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
+    "section": "3.4 Annotation Formats",
+    "text": "3.4 Annotation Formats\n\n3.4.1 COCO\nAbsolute pixel coordinates: [xmin, ymin, width, height]\n\n\n3.4.2 Pascal VOC\nAbsolute pixel coordinates: [xmin, ymin, xmax, ymax]\n\n\n3.4.3 YOLO\nNormalised (0-1) coordinates: [xcenter, ycenter, width, height]",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
     ]
   },
   {
-    "objectID": "chapter_3.html#databases",
-    "href": "chapter_3.html#databases",
-    "title": "3  Data, Storage, Backup, Databases, Dataframes",
-    "section": "3.4 Databases",
-    "text": "3.4 Databases\n\n3.4.1 Flat File\n\n\n3.4.2 Relational Database\n\n\n3.4.3 Extracting Data\n\n3.4.3.1 SQL",
+    "objectID": "chapter_3.html#ground-truth",
+    "href": "chapter_3.html#ground-truth",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
+    "section": "3.5 Ground truth",
+    "text": "3.5 Ground truth\n\nDefined ground truth\nModel predictions",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
     ]
   },
   {
-    "objectID": "chapter_3.html#dataframes",
-    "href": "chapter_3.html#dataframes",
-    "title": "3  Data, Storage, Backup, Databases, Dataframes",
-    "section": "3.5 Dataframes",
-    "text": "3.5 Dataframes\n\n3.5.1 Data types\n\nNumerical\n\nInteger\nFloating-point number\nComplex number\n\nCollection data types\n\nSequential collections\n\nString (text)\nList\nTuple\n\nUnordered collection\n\nSet\nDictionary\n\nBoolean\n\n\n\n\n3.5.2 Pandas\nPandas stores data in a dataframe. Every dataframe can have one or more variables. A variable can only contain one category (number, categorical, etc), but there can be many variables in a dataframe each of a different type.\n\n\n3.5.3 Tidy data\nPlease refer to Hadley Wickham’s paper Wickham (2014) Tidy Data or https://r4ds.had.co.nz/tidy-data.html. Both ‘long’ and ‘wide’ format can be useful and converted from one into the other.\n\n\n3.5.4 Grammar of graphics\nIf data are tidy, building plots is usually straight forward using the grammar of graphics.\nFamiliarise yourself with the grammar of graphics to build plots Wickham (2010). A plot is a graphical representation of the data. It requires a minimum of three elements:\n\na tidy dataframe\naesthetic elements\ngeometric element(s)\n\nThe dataframe should be in tidy format to allow ggplot (R) or plotnine (Python) to build the plot. The dataframe contains variables that could be numerical or categorical. The geometric element describes what type of plot is required (histogram, regression plot, box and whisker plot) and is related to the aesthetic element. The aesthetic element describes how the data is mapped on the plot. For example, a histogram only requires a x-axis, a regression plot an x- and y-axis, a box and whisker plot a categorical x-axis and a numerical y-axis. Additionally, variables can be allocated to colour, fill, size, transparancy etc. python",
+    "objectID": "chapter_3.html#iou",
+    "href": "chapter_3.html#iou",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
+    "section": "3.6 IOU",
+    "text": "3.6 IOU\nIntersection over Union\n\n3.6.1 IOU threshold\n\nTrue positive (prediction &gt; iou threshold)\nFalse positive (prediction &lt; iou threshold)\nFalse negative (unmatched ground truth)\nthere are no true negatives for identifications",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_3.html#metrics",
+    "href": "chapter_3.html#metrics",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
+    "section": "3.7 Metrics",
+    "text": "3.7 Metrics\n\nPrecision (postive predictive value)\nRecall (sensitivity)\nF1 score; harmonic mean of precision and recall\nAccuracy\nConfusion matrix",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
     ]
   },
   {
@@ -220,53 +230,23 @@
     ]
   },
   {
-    "objectID": "chapter_4.html#images",
-    "href": "chapter_4.html#images",
-    "title": "4  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
+    "objectID": "chapter_4.html#training",
+    "href": "chapter_4.html#training",
+    "title": "4  Model forming",
     "section": "",
-    "text": "4.1.1 Formats\n\nVector\n\nScalable vector graphics, PDF\n\nRaster\n\nRAW, TIFF, BMP, PNG, JPG\nCompression",
+    "text": "training set: 80%\nvalidation set: 10%\ntest set: 10%",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Model forming</span>"
     ]
   },
   {
-    "objectID": "chapter_4.html#convolutional-networks",
-    "href": "chapter_4.html#convolutional-networks",
-    "title": "4  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
-    "section": "4.2 Convolutional Networks",
-    "text": "4.2 Convolutional Networks\nConvolutional Kernel Kernels Feature Identification RELU POOL",
+    "objectID": "chapter_4.html#models",
+    "href": "chapter_4.html#models",
+    "title": "4  Model forming",
+    "section": "4.2 Models",
+    "text": "4.2 Models\nStatistical modelling / Machine learning / Artificial intelligence Supervised learning / unsupervised learning / semi-supervised\nPrinciple component analysis (unsupervised)\n\nRandom forest and others\nDeep learning\nTransfer learning\nComputer vision\n\nConvolutional networks\n\nGoogle foundation models\nLarge language models\n\nPredictor variables (independent) Outcome variables (dependent)\n\n4.2.1 YOLO\nYou only look once. Highly successful algorithm for object detection\nTraining weights, storage, how.\nCan use CLI, or via python. CLI is usually quicker and also allows script files.",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_4.html#image-processing",
-    "href": "chapter_4.html#image-processing",
-    "title": "4  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
-    "section": "4.3 Image Processing",
-    "text": "4.3 Image Processing\nConverting, clipping, stain normalisation is also processing",
-    "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_4.html#stain-normalisation",
-    "href": "chapter_4.html#stain-normalisation",
-    "title": "4  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
-    "section": "4.4 Stain Normalisation",
-    "text": "4.4 Stain Normalisation\nMachenko",
-    "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_4.html#image-augmentation",
-    "href": "chapter_4.html#image-augmentation",
-    "title": "4  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
-    "section": "4.5 Image Augmentation",
-    "text": "4.5 Image Augmentation\nRotating, flip, inverse, shift etc, to highlight features",
-    "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Model forming</span>"
     ]
   },
   {
@@ -290,63 +270,23 @@
     ]
   },
   {
-    "objectID": "chapter_5.html#labelling",
-    "href": "chapter_5.html#labelling",
-    "title": "5  Objects, Labelling, GeoJSON, Annotation formats",
-    "section": "5.2 Labelling",
-    "text": "5.2 Labelling\n\n5.2.1 Software\n\nQuPath\nlabelImg / https://github.com/HumanSignal/labelImg (simpler)",
+    "objectID": "chapter_5.html#statistics",
+    "href": "chapter_5.html#statistics",
+    "title": "5  Statistics, Model Evaluation",
+    "section": "",
+    "text": "statistical test\ntest statistic\np value is probability the test statistic takes a more extreme value\naccept or reject null hypothesis",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Statistics, Model Evaluation</span>"
     ]
   },
   {
-    "objectID": "chapter_5.html#geojson",
-    "href": "chapter_5.html#geojson",
-    "title": "5  Objects, Labelling, GeoJSON, Annotation formats",
-    "section": "5.3 GeoJSON",
-    "text": "5.3 GeoJSON\nFile format (open-standard), based on JSON for encoding geographic data. Rules - coordinate order: [longitude, latitude] - polygon is an array of coordinates, where the first and last are identical - supported types - Point - LineString - Polygon - MultiPoint - MultiLineString - MultiPolygon - GeometryCollection",
+    "objectID": "chapter_5.html#model-evaluation",
+    "href": "chapter_5.html#model-evaluation",
+    "title": "5  Statistics, Model Evaluation",
+    "section": "5.2 Model evaluation",
+    "text": "5.2 Model evaluation\n\n5.2.1 Ground Truth\nWhat is correct?\n\n\n5.2.2 IOU\n\nIOU (intersection over Union)\nmean Average Precision (MAP)\n\n\n\n5.2.3 Performance metrics\n\nAccuracy\nPrecison (positive predictive value)\nRecall (sensitivity)\nNo specificity in object detection!\n\nIn object detection: TP, FP and FN, but no TN! - dependent on - confidence - object overlap (50%, or more)\nF1: harmonic mean precision and recall F2: more importance on recall\n\n\n5.2.4 ROC curve\nExplain and can be used to set the best confidence level\n\n\n5.2.5 Other metrics\nFor numerical performance: RMSE\n\n\n5.2.6 Confidence intervals\nNot a probability!",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_5.html#annotation-formats",
-    "href": "chapter_5.html#annotation-formats",
-    "title": "5  Objects, Labelling, GeoJSON, Annotation formats",
-    "section": "5.4 Annotation Formats",
-    "text": "5.4 Annotation Formats\n\n5.4.1 COCO\nAbsolute pixel coordinates: [xmin, ymin, width, height]\n\n\n5.4.2 Pascal VOC\nAbsolute pixel coordinates: [xmin, ymin, xmax, ymax]\n\n\n5.4.3 YOLO\nNormalised (0-1) coordinates: [xcenter, ycenter, width, height]",
-    "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_5.html#ground-truth",
-    "href": "chapter_5.html#ground-truth",
-    "title": "5  Objects, Labelling, GeoJSON, Annotation formats",
-    "section": "5.5 Ground truth",
-    "text": "5.5 Ground truth\n\nDefined ground truth\nModel predictions",
-    "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_5.html#iou",
-    "href": "chapter_5.html#iou",
-    "title": "5  Objects, Labelling, GeoJSON, Annotation formats",
-    "section": "5.6 IOU",
-    "text": "5.6 IOU\nIntersection over Union\n\n5.6.1 IOU threshold\n\nTrue positive (prediction &gt; iou threshold)\nFalse positive (prediction &lt; iou threshold)\nFalse negative (unmatched ground truth)\nthere are no true negatives for identifications",
-    "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_5.html#metrics",
-    "href": "chapter_5.html#metrics",
-    "title": "5  Objects, Labelling, GeoJSON, Annotation formats",
-    "section": "5.7 Metrics",
-    "text": "5.7 Metrics\n\nPrecision (postive predictive value)\nRecall (sensitivity)\nF1 score; harmonic mean of precision and recall\nAccuracy\nConfusion matrix",
-    "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Statistics, Model Evaluation</span>"
     ]
   },
   {
@@ -370,23 +310,53 @@
     ]
   },
   {
-    "objectID": "chapter_6.html#training",
-    "href": "chapter_6.html#training",
-    "title": "6  Model forming",
+    "objectID": "chapter_6.html#data",
+    "href": "chapter_6.html#data",
+    "title": "6  Data, Storage, Backup, Databases, Dataframes",
     "section": "",
-    "text": "training set: 80%\nvalidation set: 10%\ntest set: 10%",
+    "text": "6.1.1 Numerical\n\n6.1.1.1 Discrete\n\n\n6.1.1.2 Continuous\n\n\n\n6.1.2 Non Numerical\n\n6.1.2.1 Binary\n\n\n6.1.2.2 Ordinal\n\n\n6.1.2.3 Categorical\n\n\n\n6.1.3 Dates\nParsing dates is often difficult due to difference in notation: 05/11/2026. In America, this is regarded as 11th May, whilst this is 5th November in UK. In similarity with numbers, it is recommended to use the ISO 8601 standard for dates. The most significant number is on the left.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Model forming</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
     ]
   },
   {
-    "objectID": "chapter_6.html#models",
-    "href": "chapter_6.html#models",
-    "title": "6  Model forming",
-    "section": "6.2 Models",
-    "text": "6.2 Models\nStatistical modelling / Machine learning / Artificial intelligence Supervised learning / unsupervised learning / semi-supervised\nPrinciple component analysis (unsupervised)\n\nRandom forest and others\nDeep learning\nTransfer learning\nComputer vision\n\nConvolutional networks\n\nGoogle foundation models\nLarge language models\n\nPredictor variables (independent) Outcome variables (dependent)\n\n6.2.1 YOLO\nYou only look once. Highly successful algorithm for object detection\nTraining weights, storage, how.\nCan use CLI, or via python. CLI is usually quicker and also allows script files.",
+    "objectID": "chapter_6.html#storage",
+    "href": "chapter_6.html#storage",
+    "title": "6  Data, Storage, Backup, Databases, Dataframes",
+    "section": "6.2 Storage",
+    "text": "6.2 Storage\n\n6.2.1 File names\nShould be accessible via a script, logical structure Avoid spaces!\n\n\n6.2.2 Conventions\n\n6.2.2.1 snake_case\n\n\n6.2.2.2 camelCase\n\n\n6.2.2.3 PascalCase\n\n\n6.2.2.4 Others\n\n\n6.2.2.5 Naming\n\nFunction: verb\nVariable: noun\nParameter: CAPITALS",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Model forming</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_6.html#backup",
+    "href": "chapter_6.html#backup",
+    "title": "6  Data, Storage, Backup, Databases, Dataframes",
+    "section": "6.3 Backup",
+    "text": "6.3 Backup\n\n6.3.0.1 Automated\nBest automated as manual not so reliable as you can forget!\n\n\n6.3.1 Rsync\nMethods for backup, only look at changed files\n\n\n6.3.2 RAID\nNot ideal, as in the same housing, in case of fire: all data lost.\n\n\n6.3.3 SnapRAID\n\nFormula that summarises all discs on the system.\n\n\n\n6.3.4 Off Site\nCloud or drives.\nFile size and confidentiality.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_6.html#databases",
+    "href": "chapter_6.html#databases",
+    "title": "6  Data, Storage, Backup, Databases, Dataframes",
+    "section": "6.4 Databases",
+    "text": "6.4 Databases\n\n6.4.1 Flat File\n\n\n6.4.2 Relational Database\n\n\n6.4.3 Extracting Data\n\n6.4.3.1 SQL",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_6.html#dataframes",
+    "href": "chapter_6.html#dataframes",
+    "title": "6  Data, Storage, Backup, Databases, Dataframes",
+    "section": "6.5 Dataframes",
+    "text": "6.5 Dataframes\n\n6.5.1 Data types\n\nNumerical\n\nInteger\nFloating-point number\nComplex number\n\nCollection data types\n\nSequential collections\n\nString (text)\nList\nTuple\n\nUnordered collection\n\nSet\nDictionary\n\nBoolean\n\n\n\n\n6.5.2 Pandas\nPandas stores data in a dataframe. Every dataframe can have one or more variables. A variable can only contain one category (number, categorical, etc), but there can be many variables in a dataframe each of a different type.\n\n\n6.5.3 Tidy data\nPlease refer to Hadley Wickham’s paper Wickham (2014) Tidy Data or https://r4ds.had.co.nz/tidy-data.html. Both ‘long’ and ‘wide’ format can be useful and converted from one into the other.\n\n\n6.5.4 Grammar of graphics\nIf data are tidy, building plots is usually straight forward using the grammar of graphics.\nFamiliarise yourself with the grammar of graphics to build plots Wickham (2010). A plot is a graphical representation of the data. It requires a minimum of three elements:\n\na tidy dataframe\naesthetic elements\ngeometric element(s)\n\nThe dataframe should be in tidy format to allow ggplot (R) or plotnine (Python) to build the plot. The dataframe contains variables that could be numerical or categorical. The geometric element describes what type of plot is required (histogram, regression plot, box and whisker plot) and is related to the aesthetic element. The aesthetic element describes how the data is mapped on the plot. For example, a histogram only requires a x-axis, a regression plot an x- and y-axis, a box and whisker plot a categorical x-axis and a numerical y-axis. Additionally, variables can be allocated to colour, fill, size, transparancy etc. python",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
     ]
   },
   {
@@ -410,23 +380,53 @@
     ]
   },
   {
-    "objectID": "chapter_7.html#statistics",
-    "href": "chapter_7.html#statistics",
-    "title": "7  Statistics, Model Evaluation",
+    "objectID": "chapter_7.html#images",
+    "href": "chapter_7.html#images",
+    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
     "section": "",
-    "text": "statistical test\ntest statistic\np value is probability the test statistic takes a more extreme value\naccept or reject null hypothesis",
+    "text": "7.1.1 Formats\n\nVector\n\nScalable vector graphics, PDF\n\nRaster\n\nRAW, TIFF, BMP, PNG, JPG\nCompression",
     "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Statistics, Model Evaluation</span>"
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
     ]
   },
   {
-    "objectID": "chapter_7.html#model-evaluation",
-    "href": "chapter_7.html#model-evaluation",
-    "title": "7  Statistics, Model Evaluation",
-    "section": "7.2 Model evaluation",
-    "text": "7.2 Model evaluation\n\n7.2.1 Ground Truth\nWhat is correct?\n\n\n7.2.2 IOU\n\nIOU (intersection over Union)\nmean Average Precision (MAP)\n\n\n\n7.2.3 Performance metrics\n\nAccuracy\nPrecison (positive predictive value)\nRecall (sensitivity)\nNo specificity in object detection!\n\nIn object detection: TP, FP and FN, but no TN! - dependent on - confidence - object overlap (50%, or more)\nF1: harmonic mean precision and recall F2: more importance on recall\n\n\n7.2.4 ROC curve\nExplain and can be used to set the best confidence level\n\n\n7.2.5 Other metrics\nFor numerical performance: RMSE\n\n\n7.2.6 Confidence intervals\nNot a probability!",
+    "objectID": "chapter_7.html#convolutional-networks",
+    "href": "chapter_7.html#convolutional-networks",
+    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
+    "section": "7.2 Convolutional Networks",
+    "text": "7.2 Convolutional Networks\nConvolutional Kernel Kernels Feature Identification RELU POOL",
     "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Statistics, Model Evaluation</span>"
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_7.html#image-processing",
+    "href": "chapter_7.html#image-processing",
+    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
+    "section": "7.3 Image Processing",
+    "text": "7.3 Image Processing\nConverting, clipping, stain normalisation is also processing",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_7.html#stain-normalisation",
+    "href": "chapter_7.html#stain-normalisation",
+    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
+    "section": "7.4 Stain Normalisation",
+    "text": "7.4 Stain Normalisation\nMachenko",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_7.html#image-augmentation",
+    "href": "chapter_7.html#image-augmentation",
+    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
+    "section": "7.5 Image Augmentation",
+    "text": "7.5 Image Augmentation\nRotating, flip, inverse, shift etc, to highlight features",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
     ]
   },
   {
@@ -504,7 +504,7 @@
     "href": "packages.html",
     "title": "11  Software and Packages",
     "section": "",
-    "text": "Package\nVersion\n\n\n\n\nIPython\n8.4.0\n\n\nPython\n3.9.13\n\n\ngreat_tables\nunknown\n\n\nmatplotlib\n3.5.3\n\n\nnumpy\n1.23.2\n\n\nos\nunknown\n\n\npandas\n1.4.3\n\n\nplotnine\nunknown\n\n\nscikit-learn\n1.1.2\n\n\nscipy\n1.9.0\n\n\nseaborn\nunknown\n\n\nshap\nunknown\n\n\nstatsmodels\nunknown",
+    "text": "Package\nVersion\n\n\n\n\nPython\n3.12.13\n\n\ngreat-tables\n1.3.0\n\n\nipython\n9.12.0\n\n\nmatplotlib\n3.10.8\n\n\nnumpy\n2.4.3\n\n\npandas\n2.3.3\n\n\nplotnine\n0.15.3\n\n\nscikit-learn\n1.8.0\n\n\nscipy\n1.17.1\n\n\nseaborn\n0.13.2\n\n\nshap\n0.54.1\n\n\nstatsmodels\n0.14.6",
     "crumbs": [
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Software and Packages</span>"
     ]
@@ -517,206 +517,6 @@
     "text": "Wickham, Hadley. 2010. “A Layered Grammar of\nGraphics.” Journal of Computational and\nGraphical Statistics 19 (1): 3–28. https://doi.org/10.1198/jcgs.2009.07098.\n\n\nWickham, Hadley. 2014. “Tidy Data.”\nJournal of Statistical Software 59 (10). https://doi.org/10.18637/jss.v059.i10.",
     "crumbs": [
       "References"
-    ]
-  },
-  {
-    "objectID": "chapter_4.html#training",
-    "href": "chapter_4.html#training",
-    "title": "4  Model forming",
-    "section": "",
-    "text": "training set: 80%\nvalidation set: 10%\ntest set: 10%",
-    "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Model forming</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_4.html#models",
-    "href": "chapter_4.html#models",
-    "title": "4  Model forming",
-    "section": "4.2 Models",
-    "text": "4.2 Models\nStatistical modelling / Machine learning / Artificial intelligence Supervised learning / unsupervised learning / semi-supervised\nPrinciple component analysis (unsupervised)\n\nRandom forest and others\nDeep learning\nTransfer learning\nComputer vision\n\nConvolutional networks\n\nGoogle foundation models\nLarge language models\n\nPredictor variables (independent) Outcome variables (dependent)\n\n4.2.1 YOLO\nYou only look once. Highly successful algorithm for object detection\nTraining weights, storage, how.\nCan use CLI, or via python. CLI is usually quicker and also allows script files.",
-    "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Model forming</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_5.html#statistics",
-    "href": "chapter_5.html#statistics",
-    "title": "5  Statistics, Model Evaluation",
-    "section": "",
-    "text": "statistical test\ntest statistic\np value is probability the test statistic takes a more extreme value\naccept or reject null hypothesis",
-    "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Statistics, Model Evaluation</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_5.html#model-evaluation",
-    "href": "chapter_5.html#model-evaluation",
-    "title": "5  Statistics, Model Evaluation",
-    "section": "5.2 Model evaluation",
-    "text": "5.2 Model evaluation\n\n5.2.1 Ground Truth\nWhat is correct?\n\n\n5.2.2 IOU\n\nIOU (intersection over Union)\nmean Average Precision (MAP)\n\n\n\n5.2.3 Performance metrics\n\nAccuracy\nPrecison (positive predictive value)\nRecall (sensitivity)\nNo specificity in object detection!\n\nIn object detection: TP, FP and FN, but no TN! - dependent on - confidence - object overlap (50%, or more)\nF1: harmonic mean precision and recall F2: more importance on recall\n\n\n5.2.4 ROC curve\nExplain and can be used to set the best confidence level\n\n\n5.2.5 Other metrics\nFor numerical performance: RMSE\n\n\n5.2.6 Confidence intervals\nNot a probability!",
-    "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Statistics, Model Evaluation</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_6.html#data",
-    "href": "chapter_6.html#data",
-    "title": "6  Data, Storage, Backup, Databases, Dataframes",
-    "section": "",
-    "text": "6.1.1 Numerical\n\n6.1.1.1 Discrete\n\n\n6.1.1.2 Continuous\n\n\n\n6.1.2 Non Numerical\n\n6.1.2.1 Binary\n\n\n6.1.2.2 Ordinal\n\n\n6.1.2.3 Categorical\n\n\n\n6.1.3 Dates\nParsing dates is often difficult due to difference in notation: 05/11/2026. In America, this is regarded as 11th May, whilst this is 5th November in UK. In similarity with numbers, it is recommended to use the ISO 8601 standard for dates. The most significant number is on the left.",
-    "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_6.html#storage",
-    "href": "chapter_6.html#storage",
-    "title": "6  Data, Storage, Backup, Databases, Dataframes",
-    "section": "6.2 Storage",
-    "text": "6.2 Storage\n\n6.2.1 File names\nShould be accessible via a script, logical structure Avoid spaces!\n\n\n6.2.2 Conventions\n\n6.2.2.1 snake_case\n\n\n6.2.2.2 camelCase\n\n\n6.2.2.3 PascalCase\n\n\n6.2.2.4 Others\n\n\n6.2.2.5 Naming\n\nFunction: verb\nVariable: noun\nParameter: CAPITALS",
-    "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_6.html#backup",
-    "href": "chapter_6.html#backup",
-    "title": "6  Data, Storage, Backup, Databases, Dataframes",
-    "section": "6.3 Backup",
-    "text": "6.3 Backup\n\n6.3.0.1 Automated\nBest automated as manual not so reliable as you can forget!\n\n\n6.3.1 Rsync\nMethods for backup, only look at changed files\n\n\n6.3.2 RAID\nNot ideal, as in the same housing, in case of fire: all data lost.\n\n\n6.3.3 SnapRAID\n\nFormula that summarises all discs on the system.\n\n\n\n6.3.4 Off Site\nCloud or drives.\nFile size and confidentiality.",
-    "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_6.html#databases",
-    "href": "chapter_6.html#databases",
-    "title": "6  Data, Storage, Backup, Databases, Dataframes",
-    "section": "6.4 Databases",
-    "text": "6.4 Databases\n\n6.4.1 Flat File\n\n\n6.4.2 Relational Database\n\n\n6.4.3 Extracting Data\n\n6.4.3.1 SQL",
-    "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_6.html#dataframes",
-    "href": "chapter_6.html#dataframes",
-    "title": "6  Data, Storage, Backup, Databases, Dataframes",
-    "section": "6.5 Dataframes",
-    "text": "6.5 Dataframes\n\n6.5.1 Data types\n\nNumerical\n\nInteger\nFloating-point number\nComplex number\n\nCollection data types\n\nSequential collections\n\nString (text)\nList\nTuple\n\nUnordered collection\n\nSet\nDictionary\n\nBoolean\n\n\n\n\n6.5.2 Pandas\nPandas stores data in a dataframe. Every dataframe can have one or more variables. A variable can only contain one category (number, categorical, etc), but there can be many variables in a dataframe each of a different type.\n\n\n6.5.3 Tidy data\nPlease refer to Hadley Wickham’s paper Wickham (2014) Tidy Data or https://r4ds.had.co.nz/tidy-data.html. Both ‘long’ and ‘wide’ format can be useful and converted from one into the other.\n\n\n6.5.4 Grammar of graphics\nIf data are tidy, building plots is usually straight forward using the grammar of graphics.\nFamiliarise yourself with the grammar of graphics to build plots Wickham (2010). A plot is a graphical representation of the data. It requires a minimum of three elements:\n\na tidy dataframe\naesthetic elements\ngeometric element(s)\n\nThe dataframe should be in tidy format to allow ggplot (R) or plotnine (Python) to build the plot. The dataframe contains variables that could be numerical or categorical. The geometric element describes what type of plot is required (histogram, regression plot, box and whisker plot) and is related to the aesthetic element. The aesthetic element describes how the data is mapped on the plot. For example, a histogram only requires a x-axis, a regression plot an x- and y-axis, a box and whisker plot a categorical x-axis and a numerical y-axis. Additionally, variables can be allocated to colour, fill, size, transparancy etc. python",
-    "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_7.html#images",
-    "href": "chapter_7.html#images",
-    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
-    "section": "",
-    "text": "7.1.1 Formats\n\nVector\n\nScalable vector graphics, PDF\n\nRaster\n\nRAW, TIFF, BMP, PNG, JPG\nCompression",
-    "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_7.html#convolutional-networks",
-    "href": "chapter_7.html#convolutional-networks",
-    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
-    "section": "7.2 Convolutional Networks",
-    "text": "7.2 Convolutional Networks\nConvolutional Kernel Kernels Feature Identification RELU POOL",
-    "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_7.html#image-processing",
-    "href": "chapter_7.html#image-processing",
-    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
-    "section": "7.3 Image Processing",
-    "text": "7.3 Image Processing\nConverting, clipping, stain normalisation is also processing",
-    "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_7.html#stain-normalisation",
-    "href": "chapter_7.html#stain-normalisation",
-    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
-    "section": "7.4 Stain Normalisation",
-    "text": "7.4 Stain Normalisation\nMachenko",
-    "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_7.html#image-augmentation",
-    "href": "chapter_7.html#image-augmentation",
-    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
-    "section": "7.5 Image Augmentation",
-    "text": "7.5 Image Augmentation\nRotating, flip, inverse, shift etc, to highlight features",
-    "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_3.html#labelling",
-    "href": "chapter_3.html#labelling",
-    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
-    "section": "3.2 Labelling",
-    "text": "3.2 Labelling\n\n3.2.1 Software\n\nQuPath\nlabelImg / https://github.com/HumanSignal/labelImg (simpler)",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_3.html#geojson",
-    "href": "chapter_3.html#geojson",
-    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
-    "section": "3.3 GeoJSON",
-    "text": "3.3 GeoJSON\nFile format (open-standard), based on JSON for encoding geographic data. Rules - coordinate order: [longitude, latitude] - polygon is an array of coordinates, where the first and last are identical - supported types - Point - LineString - Polygon - MultiPoint - MultiLineString - MultiPolygon - GeometryCollection",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_3.html#annotation-formats",
-    "href": "chapter_3.html#annotation-formats",
-    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
-    "section": "3.4 Annotation Formats",
-    "text": "3.4 Annotation Formats\n\n3.4.1 COCO\nAbsolute pixel coordinates: [xmin, ymin, width, height]\n\n\n3.4.2 Pascal VOC\nAbsolute pixel coordinates: [xmin, ymin, xmax, ymax]\n\n\n3.4.3 YOLO\nNormalised (0-1) coordinates: [xcenter, ycenter, width, height]",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_3.html#ground-truth",
-    "href": "chapter_3.html#ground-truth",
-    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
-    "section": "3.5 Ground truth",
-    "text": "3.5 Ground truth\n\nDefined ground truth\nModel predictions",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_3.html#iou",
-    "href": "chapter_3.html#iou",
-    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
-    "section": "3.6 IOU",
-    "text": "3.6 IOU\nIntersection over Union\n\n3.6.1 IOU threshold\n\nTrue positive (prediction &gt; iou threshold)\nFalse positive (prediction &lt; iou threshold)\nFalse negative (unmatched ground truth)\nthere are no true negatives for identifications",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
-    ]
-  },
-  {
-    "objectID": "chapter_3.html#metrics",
-    "href": "chapter_3.html#metrics",
-    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
-    "section": "3.7 Metrics",
-    "text": "3.7 Metrics\n\nPrecision (postive predictive value)\nRecall (sensitivity)\nF1 score; harmonic mean of precision and recall\nAccuracy\nConfusion matrix",
-    "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
     ]
   }
 ]
