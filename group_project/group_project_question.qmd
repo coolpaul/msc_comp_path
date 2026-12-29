@@ -1,0 +1,653 @@
+---
+title: "Group Project"
+format: pdf
+---
+
+# Excercise
+
+Osteoclast like giant cells occur in several conditions and are reactive cells. The presence of these cells can help pathologists to refine the differential diagnosis. 
+
+Create a simple model detecting Osteoclast Like Giant Cells using the [images](https://github.com/coolpaul/msc_comp_path/tree/main/data/giant_cells/images) and [labels](https://github.com/coolpaul/msc_comp_path/tree/main/data/giant_cells/labels).
+
+Evaluate performance on the [roi](<https://github.com/coolpaul/msc_comp_path/tree/main/data/wsi/slide_1.geojson>) of this [whole slide image](https://github.com/coolpaul/msc_comp_path/tree/main/data/wsi/wsi_1).
+
+
+## Candidate 1
+
+- Ascertain each image has a corresponding label.
+- Create a training, validation and test set with an 80/10/10 split (random state=69) from the images and labels.
+- Summarise the number of images in each set?
+- Show 3 example images (random, state = 69) from the test set that show the image with the corresponding ground truth annotation box in yellow.
+
+
+## Candidate 2
+
+- Create a YAML file for model training.
+- Train the model with YOLO version 8 nano (yolov8n.pt) weights over 10 epochs with an image size of 80 pixels.
+- Save the best model.
+- Extract the confusion matrix and determine the precision, recall, F1 and F2 score of the model.
+
+
+## Candidate 3
+
+- Evaluate performance of the best model on the test set and calcuate precision, recall and F1 score.
+- Show the same three images as candidate 1 with the ground truth in yellow and the model prediction in blue at a prediction confidence of 0.25.
+- From the [roi](<https://github.com/coolpaul/msc_comp_path/tree/main/data/wsi/slide_1.geojson>) of this [svs file](https://github.com/coolpaul/msc_comp_path/tree/main/data/wsi/wsi_1) extract the region of interest and the annotations.
+- Evaluate the performance on this Region of Interest at an intersection-over-union threshold of 0.5. What are the precision, recall and F1 score?
+
+
+## All
+
+- Every candidate should give an introduction to the project with a clearly defined aim.
+- Every cancidate should escribe their part in the project in more detail.
+- Every candidate should give suggestions on how to improve the model to improve performance on whole slide images.
+- The essay should be no more than 1,500 words.
+
+
+# Import packages
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# standard packages
+import os
+from pathlib import Path
+import numpy as np
+import geopandas as gpd # to read geojson files
+from collections.abc import Iterable, Sequence # for functions
+from typing import Any
+
+# yolo and prep
+import yaml
+from ultralytics import YOLO
+from sklearn.model_selection import train_test_split
+
+# images
+import cv2
+import openslide
+from IPython.display import Image
+from PIL import Image, ImageDraw
+import matplotlib.pyplot as plt
+import matplotlib.patches as patches
+from shapely.geometry import Polygon
+```
+
+# Locations and parameters
+
+Redefine the locations as appropriate.
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+root = '/Users/paulcool/Dropbox/github/msc_comp_path/data/'
+directory = f'{root}giant_cells/'
+img_dir = f'{directory}images/'
+lbl_dir = f'{directory}labels/'
+out_dir = '/Users/paulcool/Dropbox/msc_comp_path/group_project/'
+yaml_path = f'{out_dir}dataset.yaml' 
+
+CLASS_NAME = 'GC'
+PROJECT_NAME = 'osteoclast_gc'
+RANDOM_STATE = 69
+YOLO_MODEL = 'yolov8n.pt'
+EPOCHS = 10
+IMG_SIZE = 80
+CONFIDENCE = 0.25
+
+weights_path = f'{out_dir}{PROJECT_NAME}/weights/best.pt'
+confusion_path = f"{out_dir}{PROJECT_NAME}/confusion_matrix.png"
+predict_path = f'{out_dir}predict/labels/'
+svs_file = f'{root}wsi/wsi_1/slide_1.svs'
+geojson_file = f'{root}wsi/slide_1.geojson'
+roi_jpg = f'{out_dir}slide1_roi.jpg'
+roi_gt = f'{out_dir}slide1_roi.txt'
+roi_pred = f'{predict_path}slide1_roi.txt'
+```
+
+# Functions
+
+The functions below can be used for this project. 
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+def save_paths(
+    names: Iterable[str],
+    filename: str | os.PathLike[str],
+    img_dir: str | os.PathLike[str],
+) -> None:
+    """Write absolute paths of JPEG images to a text file, one per line.
+
+    Args:
+        names: Image base filenames without the ``.jpg`` extension.
+        filename: Destination text file path to write the image paths to.
+        img_dir: Directory containing the ``.jpg`` image files.
+    """
+    with open(filename, 'w', encoding='utf-8') as f:
+        for name in names:
+            img_path = os.path.abspath(os.path.join(img_dir, f'{name}.jpg'))
+            f.write(img_path + '\n')
+
+
+def add_rectangle(
+    line: str | None = None,
+    colour: str = 'yellow',
+    height: float | None = None,
+    width: float | None = None,
+    linewidth: float = 4,
+) -> patches.Rectangle:
+    """Create a Matplotlib rectangle patch from a normalised YOLO label line.
+
+    Args:
+        line: Single YOLO annotation line in the format
+            ``class_id x_center y_center w h`` with normalised coordinates.
+            Effectively required; passing ``None`` raises an error.
+        colour: Edge colour for the bounding box rectangle.
+        height: Image height in pixels, used to denormalise vertical values.
+            Effectively required; passing ``None`` raises an error.
+        width: Image width in pixels, used to denormalise horizontal values.
+            Effectively required; passing ``None`` raises an error.
+        linewidth: Width of the rectangle border in points.
+
+    Returns:
+        Unfilled Matplotlib rectangle patch positioned in pixel coordinates.
+    """
+    parts = line.strip().split()
+    _ = int(parts[0])  # Validate class ID even though it is not plotted
+    x_center, y_center, w, h = map(float, parts[1:])
+
+    # Convert normalised coordinates to absolute pixel values
+    x_center_abs = x_center * width
+    y_center_abs = y_center * height
+    w_abs = w * width
+    h_abs = h * height
+
+    # Calculate top-left corner coordinates
+    x_min = x_center_abs - w_abs / 2
+    y_min = y_center_abs - h_abs / 2
+
+    return patches.Rectangle(
+        (x_min, y_min),
+        w_abs,
+        h_abs,
+        linewidth=linewidth,
+        edgecolor=colour,
+        facecolor='none',
+    )
+
+
+def plot_yolo_bbox(
+    image_path: str | os.PathLike[str] | None = None,
+    label_path: str | os.PathLike[str] | None = None,
+    predict_path: str | os.PathLike[str] | None = None,
+    gt_colour: str = 'yellow',
+    predict_colour: str = 'blue',
+    linewidth: float = 4,
+    save_file: str | os.PathLike[str] | None = None,
+) -> tuple[int, int]:
+    """Plot an image overlaid with YOLO ground-truth and optional predictions.
+
+    Args:
+        image_path: Path to the image file to display. Effectively required;
+            passing ``None`` causes OpenCV loading to fail.
+        label_path: Path to the ground-truth YOLO label file. Effectively
+            required; passing ``None`` raises an error.
+        predict_path: Optional path to a YOLO prediction file. Predictions are
+            plotted only if this path is provided and exists.
+        gt_colour: Edge colour for ground-truth bounding boxes.
+        predict_colour: Edge colour for predicted bounding boxes.
+        linewidth: Width of bounding box borders in points.
+        save_file: Optional file path where the plotted figure is saved.
+
+    Returns:
+        A ``(height, width)`` tuple representing the image dimensions in pixels.
+    """
+    image = cv2.imread(str(image_path))
+    image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    height, width, _ = image.shape
+
+    with open(label_path, 'r', encoding='utf-8') as f:
+        lines = f.readlines()
+
+    lines_p: list[str] = []
+    if predict_path and os.path.exists(predict_path):
+        with open(predict_path, 'r', encoding='utf-8') as p:
+            lines_p = p.readlines()
+
+    _, ax = plt.subplots(1, figsize=(10, 10))
+    ax.imshow(image_rgb)
+
+    for line in lines:
+        rect = add_rectangle(
+            line=line,
+            colour=gt_colour,
+            height=height,
+            width=width,
+            linewidth=linewidth,
+        )
+        ax.add_patch(rect)
+
+    for line in lines_p:
+        rect = add_rectangle(
+            line=line,
+            colour=predict_colour,
+            height=height,
+            width=width,
+            linewidth=linewidth,
+        )
+        ax.add_patch(rect)
+
+    if save_file:
+        plt.savefig(save_file)
+    plt.show()
+
+    return height, width
+
+
+def create_yolo_yaml(
+    project_root: str | os.PathLike[str],
+    class_name: str,
+) -> None:
+    """Create a single-class ``dataset.yaml`` configuration file for YOLO.
+
+    Creates ``project_root`` if it does not already exist and writes entries
+    pointing to ``train.txt``, ``val.txt``, and ``test.txt`` inside it.
+
+    Args:
+        project_root: Root directory where ``dataset.yaml`` is saved and the
+            split list files reside.
+        class_name: Name assigned to class index ``0``.
+    """
+    os.makedirs(project_root, exist_ok=True)
+
+    yaml_data = {
+        'train': os.path.join(project_root, 'train.txt'),
+        'val': os.path.join(project_root, 'val.txt'),
+        'test': os.path.join(project_root, 'test.txt'),
+        'nc': 1,
+        'names': {0: class_name},
+    }
+
+    yaml_path = os.path.join(project_root, 'dataset.yaml')
+    with open(yaml_path, 'w', encoding='utf-8') as f:
+        yaml.dump(yaml_data, f, default_flow_style=False, sort_keys=False)
+
+    print(f'\n✅ Created dataset.yaml in: {project_root}')
+
+
+def extract_roi_and_gcs(
+    geojson_path: str | os.PathLike[str],
+) -> tuple[
+    list[tuple[float, ...]] | None,
+    list[dict[str, tuple[float, float] | list[tuple[float, ...]]]],
+]:
+    """Extract the region of interest (ROI) and positive objects from GeoJSON.
+
+    Reads the file into a GeoDataFrame, skips rows without geometry, and
+    matches entries where ``classification`` contains ``'Region*'`` (ROI) or
+    ``'Positive'`` (annotated objects).
+
+    Args:
+        geojson_path: Path to the input GeoJSON annotation file.
+
+    Returns:
+        A tuple ``(roi, gcs)`` where:
+            - ``roi`` is a list of exterior coordinate tuples for the last
+              matched ``'Region*'`` polygon, or ``None`` if no ROI was found.
+            - ``gcs`` is a list of dictionaries for ``'Positive'`` features,
+              each containing ``'centroid'`` (an ``(x, y)`` tuple) and
+              ``'boundary'`` (exterior coordinate tuples, or ``[centroid]`` if
+              the geometry has no ``exterior`` attribute).
+    """
+    gdf = gpd.read_file(geojson_path)
+    roi: list[tuple[float, ...]] | None = None
+    gcs: list[dict[str, tuple[float, float] | list[tuple[float, ...]]]] = []
+
+    for _, row in gdf.iterrows():
+        label_text = str(row['classification'])
+        geom = row['geometry']
+
+        if geom is None:
+            continue
+
+        if 'Region*' in label_text:
+            roi = list(geom.exterior.coords)
+        elif 'Positive' in label_text:
+            centroid = (geom.centroid.x, geom.centroid.y)
+            if hasattr(geom, 'exterior'):
+                boundary = list(geom.exterior.coords)
+            else:
+                boundary = [centroid]
+
+            gcs.append({'centroid': centroid, 'boundary': boundary})
+
+    return roi, gcs
+
+
+def create_yolo_file_from_gcs(
+    gcs: Iterable[dict[str, Any]],
+    roi_gt: str | os.PathLike[str],
+) -> None:
+    """Clip object annotations to an ROI and write them in YOLO label format.
+
+    Each bounding box is written with class ID ``0`` and coordinates normalised
+    relative to the ROI bounds: ``0 x_center y_center width height``. Objects
+    lying completely outside the ROI are skipped.
+
+    Args:
+        gcs: Iterable of object dictionaries containing a ``'boundary'`` key
+            with coordinate pairs ``(x, y)``.
+        roi_gt: Output file path for the generated YOLO label file.
+
+    Note:
+        Relies on six module-level global variables defining the ROI bounds:
+        ``min_x``, ``max_x``, ``min_y``, ``max_y``, ``roi_width``, and
+        ``roi_height``.
+    """
+    yolo_lines: list[str] = []
+
+    for obj in gcs:
+        xs = [p[0] for p in obj['boundary']]
+        ys = [p[1] for p in obj['boundary']]
+
+        # Clip box to the ROI in case an annotation crosses the border
+        x1 = max(min(xs), min_x)
+        x2 = min(max(xs), max_x)
+        y1 = max(min(ys), min_y)
+        y2 = min(max(ys), max_y)
+
+        # Skip objects completely outside the ROI
+        if x2 <= x1 or y2 <= y1:
+            continue
+
+        xc = ((x1 + x2) / 2.0 - min_x) / roi_width
+        yc = ((y1 + y2) / 2.0 - min_y) / roi_height
+        w = (x2 - x1) / roi_width
+        h = (y2 - y1) / roi_height
+
+        yolo_lines.append(f'0 {xc:.6f} {yc:.6f} {w:.6f} {h:.6f}')
+
+    content = '\n'.join(yolo_lines) + '\n' if yolo_lines else ''
+    with open(roi_gt, 'w', encoding='utf-8') as f:
+        f.write(content)
+
+
+def load(path: str | os.PathLike[str]) -> list[list[float]]:
+    """Load YOLO bounding box annotations from a text file.
+
+    Ignores blank lines and comment lines starting with ``#``, and parses up
+    to the first five whitespace-separated values per line as floats.
+
+    Args:
+        path: Path to the YOLO label file.
+
+    Returns:
+        List of parsed annotation rows (each typically
+        ``[class_id, x_center, y_center, width, height]``).
+    """
+    with open(path, 'r', encoding='utf-8') as f:
+        return [
+            list(map(float, line.split()[:5]))
+            for line in f
+            if line.strip() and not line.lstrip().startswith('#')
+        ]
+
+
+def iou(a: Sequence[float], b: Sequence[float]) -> float:
+    """Compute Intersection over Union (IoU) between two YOLO bounding boxes.
+
+    Args:
+        a: First bounding box sequence formatted as
+            ``[class_id, x_center, y_center, width, height]``.
+        b: Second bounding box sequence formatted as
+            ``[class_id, x_center, y_center, width, height]``.
+
+    Returns:
+        IoU score between ``0.0`` and ``1.0`` (``0.0`` when the union area is
+        zero or negative).
+    """
+    ax1, ay1 = a[1] - a[3] / 2, a[2] - a[4] / 2
+    ax2, ay2 = a[1] + a[3] / 2, a[2] + a[4] / 2
+    bx1, by1 = b[1] - b[3] / 2, b[2] - b[4] / 2
+    bx2, by2 = b[1] + b[3] / 2, b[2] + b[4] / 2
+
+    inter_w = max(0.0, min(ax2, bx2) - max(ax1, bx1))
+    inter_h = max(0.0, min(ay2, by2) - max(ay1, by1))
+    inter = inter_w * inter_h
+    union = a[3] * a[4] + b[3] * b[4] - inter
+
+    return float(inter / union) if union > 0 else 0.0
+
+
+def evaluate_predictions(
+    roi_gt: str | os.PathLike[str],
+    roi_pred: str | os.PathLike[str],
+    iou_threshold: float = 0.5,
+) -> tuple[int, int, int]:
+    """Match predicted boxes to ground-truth boxes greedily and count TP, FP, FN.
+
+    Loads YOLO annotations from both files, pairs boxes in descending order of
+    IoU, and performs one-to-one matching for pairs meeting ``iou_threshold``.
+
+    Args:
+        roi_gt: Path to the ground-truth YOLO label file.
+        roi_pred: Path to the predicted YOLO label file.
+        iou_threshold: Minimum IoU required for a prediction and ground-truth
+            box to count as a match. Defaults to ``0.5``.
+
+    Returns:
+        A ``(tp, fp, fn)`` tuple containing true positive, false positive, and
+        false negative counts.
+
+    Note:
+        Matching is class-agnostic (consistent with ``iou`` ignoring class IDs),
+        which is appropriate for single-class datasets. Also assumes ``load``
+        and ``iou`` are already defined in scope.
+    """
+    gt = load(roi_gt)
+    pred = load(roi_pred)
+
+    # Sort all (IoU, gt_idx, pred_idx) pairs from highest to lowest overlap
+    pairs = sorted(
+        ((iou(g, p), i, j) for i, g in enumerate(gt) for j, p in enumerate(pred)),
+        reverse=True,
+    )
+
+    matched_gt: set[int] = set()
+    matched_pred: set[int] = set()
+    for score, i, j in pairs:
+        if score < iou_threshold:
+            break
+        if i not in matched_gt and j not in matched_pred:
+            matched_gt.add(i)
+            matched_pred.add(j)
+
+    tp = len(matched_gt)
+    fp = len(pred) - tp
+    fn = len(gt) - tp
+
+    return tp, fp, fn
+```
+
+
+# Candidate 1 
+
+## Check image and label files
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# check each image has a corresponding label file
+
+```
+
+## Split in training, validation and test set
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# 80/10/10 Split
+
+```
+
+## Summarise training, validation and test set
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# summarise training, validation and test set
+
+```
+
+## Example images with ground truth annotation boxes
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# chose three images at random from the test set
+
+```
+
+# Candidate 2
+
+## Create YAML file
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# create yaml file
+
+```
+
+Before training, you should have the dataset.yaml, test.txt, train.txt and val.txt files in the defined directory.
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# print yaml file
+
+```
+
+## Train
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# initialize Model (YOLOv8 nano)
+
+# train
+
+```
+
+## Confusion matrix, precision, recall, F1 and F2 score
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+print(confusion_path)
+
+# performance metrics, including F1 and F2 score
+
+```
+
+
+# Cadidate 3
+
+## Evaluate on the test set with confusion matrix, precision, recall and F1 score
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# evaluate on test set
+
+# performance metrics, including F1 score
+
+```
+
+## Show examples
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# chose three images at random from the test set (random state 69)
+
+# save the predictions in a yolo txt file in the out_dir/predict/lables as defined 
+
+```
+
+## Read GeoJson file with annotations in the region of interest
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# read geojson
+
+# Load wsi file and get dimensions
+
+# find the top left, width and height of the roi
+
+# Extract the region from slide and save roi
+
+```
+
+## Create a yolo txt from the geojson
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# create a yolo txt file from the ground truth in the geojson file
+
+```
+
+## Predict using the image and ground truth
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# delete the prediction file if it already exists. otherwise do nothing
+if os.path.exists(roi_pred): 
+    os.remove(roi_pred)
+
+# predict on the roi
+
+```
+
+## Evaluate performance on region of interest with confustion matrix, precision, recall and F1 score
+
+```{python}
+#| eval: false
+# This code will be shown in the HTML, but not executed
+
+# find tp, fp and fn using the ground truth and predictions at iou threshold 0.5
+
+# calculate precision, recall and f1 score
+
+```
+
+# All
+
+## The essay should be no more than 1,500 words
+
+## Introduction to the project with a clearly defined aim
+
+## Candidate's part in the project
+
+## Suggestions for model improvement on whole slide images
+
+

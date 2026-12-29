@@ -14,7 +14,7 @@
     "href": "chapter_1.html",
     "title": "1  Introduction, Setup, Legal aspects, Coding Principles and Installation",
     "section": "",
-    "text": "1.1 Introduction\nDate: MONDAY, 2027-01-11\nTime: 12:30 - 17:00\nLocation: Room 427, PC Lab 3, Institute Of Education, 20 Bedford Way, London WC1H\nComputer Practical\nProf. Paul Cool, Prof. Adrienne Falanagan and Dr. A M Mahedi Hasan",
+    "text": "1.1 Introduction\nDate: MONDAY, 2027-01-11\nTime: 12:30 - 17:00\nLocation: DMS Watson Building, Public Cluster G15, Gower Street, London, WC1E 6BT\nComputer Practical\nProf. Paul Cool, Prof. Adrienne Falanagan and Dr. A M Mahedi Hasan",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction, Setup, Legal aspects, Coding Principles and Installation</span>"
     ]
@@ -94,7 +94,7 @@
     "href": "chapter_2.html#hardware",
     "title": "2  Hardware, Operating Systems, Scanners, File Formats, Software",
     "section": "",
-    "text": "2.1.1 CPU\nCentral processing unit\n\n\n2.1.2 GPU\nInitially developed for gaming computers, GPUs are extremely efficient in matrix manipulations. As such, they can be used for processing.\n\n\n2.1.3 RAM\nRapid access memory\n\n\n2.1.4 Out of Memory\n\nBigger computer\nMore RAM\nGPUs\nParallel computing\nData loaders,\nPatching / patch size\nBatching / batch size\n\n\n\n2.1.5 File Storage\n\nDirectory\nSubdirectory\n\n\n2.1.5.1 Hard Drive\nMechanical disk with magnetic storage\n\n\n2.1.5.2 Solid State Drive\nMuch faster, but more limited life span\n\n\n2.1.5.3 USB Drive\nSolid State, USB A and C (faster)\n\n\n2.1.5.4 DVD\nDigital Versatile Disc, Optical, limited capacity\n\n\n2.1.5.5 Tape Drives\nTapes are better for longer storage, but slower to access; good for backup\n\n\n2.1.5.6 Online storage\nInternet connection dependent and also bottle neck. Automated backup, Where are your files? Confidentiality,\n\n\n2.1.5.7 GITHUB\n\nData repositories\nVersion control\nHosting website\nTeam working\n\n\n\n\n2.1.6 Parallel Computing\nUsing several GPUs (or computers) in parallel to improve performance.",
+    "text": "2.1.1 CPU\nCentral processing unit\n\n\n2.1.2 GPU\nInitially developed for gaming computers, GPUs are extremely efficient in matrix manipulations. As such, they can be used for processing.\n\n\n2.1.3 RAM\nRapid access memory\n\n\n2.1.4 Out of Memory\n\nBigger computer\nMore RAM\nGPUs\nParallel computing\nData loaders\nPatching / patch size\nBatching / batch size\n\n\n\n2.1.5 File Storage\n\nDirectory\nSubdirectory\n\n\n2.1.5.1 Hard Drive\nMechanical disk with magnetic storage\n\n\n2.1.5.2 Solid State Drive\nMuch faster, but more limited life span\n\n\n2.1.5.3 USB Drive\nSolid State, USB A and C (faster)\n\n\n2.1.5.4 DVD\nDigital Versatile Disc, Optical, limited capacity\n\n\n2.1.5.5 Tape Drives\nTapes are better for longer storage, but slower to access; good for backup\n\n\n2.1.5.6 Online storage\nInternet connection dependent and also bottle neck. Automated backup, Where are your files? Confidentiality,\n\n\n2.1.5.7 GITHUB\n\nData repositories\nVersion control\nHosting website\nTeam working\n\n\n\n\n2.1.6 Parallel Computing\nUsing several GPUs (or computers) in parallel to improve performance.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Hardware, Operating Systems, Scanners, File Formats, Software</span>"
     ]
@@ -142,11 +142,11 @@
   {
     "objectID": "chapter_3.html",
     "href": "chapter_3.html",
-    "title": "3  Data, Storage, Backup, Databases, Dataframes",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
     "section": "",
-    "text": "3.1 Data\nDate: MONDAY, 2027-01-25\nTime: 12:30 - 17:00\nLocation: Room 427, PC Lab 3, Institute Of Education, 20 Bedford Way, London WC1H\nComputer Practical\nProf. Paul Cool, Prof. Adrienne Falanagan and Dr. A M Mahedi Hasan",
+    "text": "3.1 Objects\nDate: MONDAY, 2027-01-19\nTime: 12:30 - 17:00\nLocation: Room 427, PC Lab 3, Institute Of Education, 20 Bedford Way, London WC1H\nComputer Practical\nProf. Paul Cool, Prof. Adrienne Falanagan and Dr. A M Mahedi Hasan\nTypes",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
     ]
   },
   {
@@ -202,21 +202,21 @@
   {
     "objectID": "chapter_3.html#excercise",
     "href": "chapter_3.html#excercise",
-    "title": "3  Data, Storage, Backup, Databases, Dataframes",
-    "section": "3.6 Excercise",
-    "text": "3.6 Excercise\nThere are four comma separated files (csv files) in the data_data directory.\nThese are:\n\nadmissions.csv\ndemographics.csv\nfollow_up.csv\ngenomic.csv\n\nImport the data into dataframes, clean the data and declare data types appropriately. Subsequently combine (merge) the data into a single dataframe that contains:\n\nhospital_number\nsex\ndiagnosis\nage\ngenomic_mutation\ntreatment\nfollow up in years (fu)\nsurvival censor; binary (censor)\nfollow up to local recurrence in years (fu_lr)\nlocal recurrence censor; binary (censor_lr)\nbmi.\n\nDescribe the dataframe using the describe_dataframe function in functions.py in the code directory.\nCreate a survival plot by diagnosis and perform a logrank test.\nCan the BMI be modelled with a normal distribution? Create an appropriate plot to compare BMI by sex and diagnosis and performe the appropriate statistical test.\n\n\n\n\nWickham, Hadley. 2010. “A Layered Grammar of Graphics.” Journal of Computational and Graphical Statistics 19 (1): 3–28. https://doi.org/10.1198/jcgs.2009.07098.\n\n\nWickham, Hadley. 2014. “Tidy Data.” Journal of Statistical Software 59 (10). https://doi.org/10.18637/jss.v059.i10.",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
+    "section": "3.8 Excercise",
+    "text": "3.8 Excercise\nUsing the image_patch.jpg image in the image_patch directory, crop the image from center point (1150, 1500) to 550 pixels in both directions. Also, crop the corresponding yolo boxes in ground_truth.txt and predictions.txt and save the files (ground_truth_crop.txt, predictions_crop.txt). This should give you eight box coordinates in the ground_truth_crop.txt file and seven in the predictions_crop.txt file. Show the cropped image with the ground_truth boxes in green and the prediction boxes in yellow.\nConvert the yolo boxes of the ground truth to Pascal format. Using the Pascal format and an IOU threshold of 0.5, count the true positives, false positives and false negatives. Finally, calculate the precision, recall, F1 score and accuracy.",
     "crumbs": [
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
     ]
   },
   {
     "objectID": "chapter_4.html",
     "href": "chapter_4.html",
-    "title": "4  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
+    "title": "4  Model forming",
     "section": "",
-    "text": "4.1 Images\nDate: MONDAY, 2027-02-01\nTime: 12:30 - 17:00\nLocation: Room 427, PC Lab 3, Institute Of Education, 20 Bedford Way, London WC1H\nComputer Practical\nProf. Paul Cool, Prof. Adrienne Falanagan and Dr. A M Mahedi Hasan",
+    "text": "4.1 Training\nDate: MONDAY, 2027-01-25\nTime: 12:30 - 17:00\nLocation: Room 427, PC Lab 3, Institute Of Education, 20 Bedford Way, London WC1H\nComputer Practical\nProf. Paul Cool, Prof. Adrienne Falanagan and Dr. A M Mahedi Hasan\nTraining set used to form model and validation set used between different epochs to tune the training parameters. The test set contains data that are unseen by the model and can be used to assess model performance.",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Model forming</span>"
     ]
   },
   {
@@ -272,21 +272,21 @@
   {
     "objectID": "chapter_4.html#excercise",
     "href": "chapter_4.html#excercise",
-    "title": "4  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
-    "section": "4.6 Excercise",
-    "text": "4.6 Excercise\nNormalize (Machenko) the svs file for staining using code (not with qupath)\nhttps://github.com/m4ln/stain-normalization-reinhard-macenko-vahadane",
+    "title": "4  Model forming",
+    "section": "4.3 Excercise",
+    "text": "4.3 Excercise\nCreate a simple model detecting neutrophils using the images and labels in the neutros directory of data\n\nCreate a training, validation and test set with an 80/10/10 split (random state=42).\nTrain the model with YOLO version 8 nano (yolov8n.pt) weights over 50 epochs with an image size of 80 pixels.\nExtract the confusion matrix included in the summary and calculate precision and recall.\nHow would you describe model performance?",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Model forming</span>"
     ]
   },
   {
     "objectID": "chapter_5.html",
     "href": "chapter_5.html",
-    "title": "5  Objects, Labelling, GeoJSON, Annotation formats",
+    "title": "5  Statistics, Model Evaluation",
     "section": "",
-    "text": "5.1 Objects\nDate: MONDAY, 2027-02-08\nTime: 12:30 - 17:00\nLocation: Room 427, PC Lab 3, Institute Of Education, 20 Bedford Way, London WC1H\nComputer Practical\nProf. Paul Cool, Prof. Adrienne Falanagan and Dr. A M Mahedi Hasan\nTypes",
+    "text": "5.1 Statistics\nDate: MONDAY, 2027-02-01\nTime: 12:30 - 17:00\nLocation: Room 427, PC Lab 3, Institute Of Education, 20 Bedford Way, London WC1H\nComputer Practical\nProf. Paul Cool, Prof. Adrienne Falanagan and Dr. A M Mahedi Hasan\nCheck out paper on p values",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Statistics, Model Evaluation</span>"
     ]
   },
   {
@@ -352,21 +352,21 @@
   {
     "objectID": "chapter_5.html#excercise",
     "href": "chapter_5.html#excercise",
-    "title": "5  Objects, Labelling, GeoJSON, Annotation formats",
-    "section": "5.8 Excercise",
-    "text": "5.8 Excercise\nUsing the image_patch.jpg image in the image_patch directory, crop the image from center point (1150, 1500) to 550 pixels in both directions. Also, crop the corresponding yolo boxes in ground_truth.txt and predictions.txt and save the files (ground_truth_crop.txt, predictions_crop.txt). This should give you eight box coordinates in the ground_truth_crop.txt file and seven in the predictions_crop.txt file. Show the cropped image with the ground_truth boxes in green and the prediction boxes in yellow.\nConvert the yolo boxes of the ground truth to Pascal format. Using the Pascal format and an IOU threshold of 0.5, count the true positives, false positives and false negatives. Finally, calculate the precision, recall, F1 score and accuracy.",
+    "title": "5  Statistics, Model Evaluation",
+    "section": "5.3 Excercise",
+    "text": "5.3 Excercise\nLoad the best YOLO model that was saved in chapter 4 and create predictions with model.predict() on the test set as defined in chapter 4.\n\nSave the prediction images\nCalculate the performance metrics on the test set (recall, precision and F1 score)\nUsing the model, identify the neutrophils in the image_patch\n\non the whole image\nusing a ‘sliding window’ technique\n\ntile size of 96\nstride of 96\nconfidence threshold of 0.9\niou threshold of 0.2\n\nwith SAHI sliced Aided Hyper Inference\n\nslice height = 80\nslice width = 80\noverlap_weight_ratio = 20\noverlap_height_ratio = 20\nnon maxmimum supressing\npostprocess_match_metric = “IOU”\npostprocess_match_threshold = 0.30\n\n\nComment on model performance\nHow can the model be improved?\nDemonstration / interaction to use DINO\n\nmodel_id = “IDEA-Research/grounding-dino-base”\nprocessor = AutoProcessor.from_pretrained(model_id)\nmodel = AutoModelForZeroShotObjectDetection.from_pretrained(model_id)\ndevice = “mps” if torch.backends.mps.is_available() else “cpu”\nmodel.to(device)\ntext_prompt = “neutrophil . white blood cell . cell with multi-lobed dark purple nucleus . polymorphonuclear leukocyte .”\nconf_threshold = 0.1\ninference_slicer",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Statistics, Model Evaluation</span>"
     ]
   },
   {
     "objectID": "chapter_6.html",
     "href": "chapter_6.html",
-    "title": "6  Model forming",
+    "title": "6  Data, Storage, Backup, Databases, Dataframes",
     "section": "",
-    "text": "6.1 Training\nDate: MONDAY, 2027-02-22\nTime: 12:30 - 17:00\nLocation: Room 427, PC Lab 3, Institute Of Education, 20 Bedford Way, London WC1H\nComputer Practical\nProf. Paul Cool, Prof. Adrienne Falanagan and Dr. A M Mahedi Hasan\nTraining set used to form model and validation set used between different epochs to tune the training parameters. The test set contains data that are unseen by the model and can be used to assess model performance.",
+    "text": "6.1 Data\nDate: MONDAY, 2027-02-08\nTime: 12:30 - 17:00\nLocation: Room 427, PC Lab 3, Institute Of Education, 20 Bedford Way, London WC1H\nComputer Practical\nProf. Paul Cool, Prof. Adrienne Falanagan and Dr. A M Mahedi Hasan",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Model forming</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
     ]
   },
   {
@@ -392,21 +392,21 @@
   {
     "objectID": "chapter_6.html#excercise",
     "href": "chapter_6.html#excercise",
-    "title": "6  Model forming",
-    "section": "6.3 Excercise",
-    "text": "6.3 Excercise\nCreate a simple model detecting neutrophils using the images and labels in the neutros directory of data\n\nCreate a training, validation and test set with an 80/10/10 split (random state=42).\nTrain the model with YOLO version 8 nano (yolov8n.pt) weights over 50 epochs with an image size of 80 pixels.\nExtract the confusion matrix included in the summary and calculate precision and recall.\nHow would you describe model performance?",
+    "title": "6  Data, Storage, Backup, Databases, Dataframes",
+    "section": "6.6 Excercise",
+    "text": "6.6 Excercise\nThere are four comma separated files (csv files) in the patient_data directory.\nThese are:\n\nadmissions.csv\ndemographics.csv\nfollow_up.csv\ngenomic.csv\n\nImport the data into dataframes, clean the data and declare data types appropriately. Subsequently combine (merge) the data into a single dataframe that contains:\n\nhospital_number\nsex\ndiagnosis\nage\ngenomic_mutation\ntreatment\nfollow up in years (fu)\nsurvival censor; binary (censor)\nfollow up to local recurrence in years (fu_lr)\nlocal recurrence censor; binary (censor_lr)\nbmi.\n\nDescribe the dataframe using the describe_dataframe function in functions.py in the code directory.\nCreate a survival plot by diagnosis and perform a logrank test.\nCan the BMI be modelled with a normal distribution? Create an appropriate plot to compare BMI by sex and diagnosis and performe the appropriate statistical test.\n\n\n\n\nWickham, Hadley. 2010. “A Layered Grammar of Graphics.” Journal of Computational and Graphical Statistics 19 (1): 3–28. https://doi.org/10.1198/jcgs.2009.07098.\n\n\nWickham, Hadley. 2014. “Tidy Data.” Journal of Statistical Software 59 (10). https://doi.org/10.18637/jss.v059.i10.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Model forming</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
     ]
   },
   {
     "objectID": "chapter_7.html",
     "href": "chapter_7.html",
-    "title": "7  Statistics, Model Evaluation",
+    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
     "section": "",
-    "text": "7.1 Statistics\nDate: MONDAY, 2027-03-01\nTime: 12:30 - 17:00\nLocation: Room 427, PC Lab 3, Institute Of Education, 20 Bedford Way, London WC1H\nComputer Practical\nProf. Paul Cool, Prof. Adrienne Falanagan and Dr. A M Mahedi Hasan\nCheck out paper on p values",
+    "text": "7.1 Images\nDate: MONDAY, 2027-02-22\nTime: 12:30 - 17:00\nLocation: Room 427, PC Lab 3, Institute Of Education, 20 Bedford Way, London WC1H\nComputer Practical\nProf. Paul Cool, Prof. Adrienne Falanagan and Dr. A M Mahedi Hasan",
     "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Statistics, Model Evaluation</span>"
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
     ]
   },
   {
@@ -432,11 +432,11 @@
   {
     "objectID": "chapter_7.html#excercise",
     "href": "chapter_7.html#excercise",
-    "title": "7  Statistics, Model Evaluation",
-    "section": "7.3 Excercise",
-    "text": "7.3 Excercise\nLoad the best YOLO model that was saved in chapter 6 and create predictions with model.predict() on the test set as defined in chapter 6.\n\nSave the prediction images\nCalculate the performance metrics on the test set (recall, precision and F1 score)\nUsing the model, identify the neutrophils in the image_patch\n\non the whole image\nusing a ‘sliding window’ technique\n\ntile size of 96\nstride of 96\nconfidence threshold of 0.9\niou threshold of 0.2\n\nwith SAHI sliced Aided Hyper Inference\n\nslice height = 80\nslice width = 80\noverlap_weight_ratio = 20\noverlap_height_ratio = 20\nnon maxmimum supressing\npostprocess_match_metric = “IOU”\npostprocess_match_threshold = 0.30\n\n\nComment on model performance\nHow can the model be improved?\nDemonstration / interaction to use DINO\n\nmodel_id = “IDEA-Research/grounding-dino-base”\nprocessor = AutoProcessor.from_pretrained(model_id)\nmodel = AutoModelForZeroShotObjectDetection.from_pretrained(model_id)\ndevice = “mps” if torch.backends.mps.is_available() else “cpu”\nmodel.to(device)\ntext_prompt = “neutrophil . white blood cell . cell with multi-lobed dark purple nucleus . polymorphonuclear leukocyte .”\nconf_threshold = 0.1\ninference_slicer",
+    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
+    "section": "7.6 Excercise",
+    "text": "7.6 Excercise\nNormalize (Machenko) the svs file for staining using code (not with qupath)\nhttps://github.com/m4ln/stain-normalization-reinhard-macenko-vahadane",
     "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Statistics, Model Evaluation</span>"
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
     ]
   },
   {
@@ -517,6 +517,206 @@
     "text": "Wickham, Hadley. 2010. “A Layered Grammar of\nGraphics.” Journal of Computational and\nGraphical Statistics 19 (1): 3–28. https://doi.org/10.1198/jcgs.2009.07098.\n\n\nWickham, Hadley. 2014. “Tidy Data.”\nJournal of Statistical Software 59 (10). https://doi.org/10.18637/jss.v059.i10.",
     "crumbs": [
       "References"
+    ]
+  },
+  {
+    "objectID": "chapter_4.html#training",
+    "href": "chapter_4.html#training",
+    "title": "4  Model forming",
+    "section": "",
+    "text": "training set: 80%\nvalidation set: 10%\ntest set: 10%",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Model forming</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_4.html#models",
+    "href": "chapter_4.html#models",
+    "title": "4  Model forming",
+    "section": "4.2 Models",
+    "text": "4.2 Models\nStatistical modelling / Machine learning / Artificial intelligence Supervised learning / unsupervised learning / semi-supervised\nPrinciple component analysis (unsupervised)\n\nRandom forest and others\nDeep learning\nTransfer learning\nComputer vision\n\nConvolutional networks\n\nGoogle foundation models\nLarge language models\n\nPredictor variables (independent) Outcome variables (dependent)\n\n4.2.1 YOLO\nYou only look once. Highly successful algorithm for object detection\nTraining weights, storage, how.\nCan use CLI, or via python. CLI is usually quicker and also allows script files.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Model forming</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_5.html#statistics",
+    "href": "chapter_5.html#statistics",
+    "title": "5  Statistics, Model Evaluation",
+    "section": "",
+    "text": "statistical test\ntest statistic\np value is probability the test statistic takes a more extreme value\naccept or reject null hypothesis",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Statistics, Model Evaluation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_5.html#model-evaluation",
+    "href": "chapter_5.html#model-evaluation",
+    "title": "5  Statistics, Model Evaluation",
+    "section": "5.2 Model evaluation",
+    "text": "5.2 Model evaluation\n\n5.2.1 Ground Truth\nWhat is correct?\n\n\n5.2.2 IOU\n\nIOU (intersection over Union)\nmean Average Precision (MAP)\n\n\n\n5.2.3 Performance metrics\n\nAccuracy\nPrecison (positive predictive value)\nRecall (sensitivity)\nNo specificity in object detection!\n\nIn object detection: TP, FP and FN, but no TN! - dependent on - confidence - object overlap (50%, or more)\nF1: harmonic mean precision and recall F2: more importance on recall\n\n\n5.2.4 ROC curve\nExplain and can be used to set the best confidence level\n\n\n5.2.5 Other metrics\nFor numerical performance: RMSE\n\n\n5.2.6 Confidence intervals\nNot a probability!",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Statistics, Model Evaluation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_6.html#data",
+    "href": "chapter_6.html#data",
+    "title": "6  Data, Storage, Backup, Databases, Dataframes",
+    "section": "",
+    "text": "6.1.1 Numerical\n\n6.1.1.1 Discrete\n\n\n6.1.1.2 Continuous\n\n\n\n6.1.2 Non Numerical\n\n6.1.2.1 Binary\n\n\n6.1.2.2 Ordinal\n\n\n6.1.2.3 Categorical\n\n\n\n6.1.3 Dates\nParsing dates is often difficult due to difference in notation: 05/11/2026. In America, this is regarded as 11th May, whilst this is 5th November in UK. In similarity with numbers, it is recommended to use the ISO 8601 standard for dates. The most significant number is on the left.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_6.html#storage",
+    "href": "chapter_6.html#storage",
+    "title": "6  Data, Storage, Backup, Databases, Dataframes",
+    "section": "6.2 Storage",
+    "text": "6.2 Storage\n\n6.2.1 File names\nShould be accessible via a script, logical structure Avoid spaces!\n\n\n6.2.2 Conventions\n\n6.2.2.1 snake_case\n\n\n6.2.2.2 camelCase\n\n\n6.2.2.3 PascalCase\n\n\n6.2.2.4 Others\n\n\n6.2.2.5 Naming\n\nFunction: verb\nVariable: noun\nParameter: CAPITALS",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_6.html#backup",
+    "href": "chapter_6.html#backup",
+    "title": "6  Data, Storage, Backup, Databases, Dataframes",
+    "section": "6.3 Backup",
+    "text": "6.3 Backup\n\n6.3.0.1 Automated\nBest automated as manual not so reliable as you can forget!\n\n\n6.3.1 Rsync\nMethods for backup, only look at changed files\n\n\n6.3.2 RAID\nNot ideal, as in the same housing, in case of fire: all data lost.\n\n\n6.3.3 SnapRAID\n\nFormula that summarises all discs on the system.\n\n\n\n6.3.4 Off Site\nCloud or drives.\nFile size and confidentiality.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_6.html#databases",
+    "href": "chapter_6.html#databases",
+    "title": "6  Data, Storage, Backup, Databases, Dataframes",
+    "section": "6.4 Databases",
+    "text": "6.4 Databases\n\n6.4.1 Flat File\n\n\n6.4.2 Relational Database\n\n\n6.4.3 Extracting Data\n\n6.4.3.1 SQL",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_6.html#dataframes",
+    "href": "chapter_6.html#dataframes",
+    "title": "6  Data, Storage, Backup, Databases, Dataframes",
+    "section": "6.5 Dataframes",
+    "text": "6.5 Dataframes\n\n6.5.1 Data types\n\nNumerical\n\nInteger\nFloating-point number\nComplex number\n\nCollection data types\n\nSequential collections\n\nString (text)\nList\nTuple\n\nUnordered collection\n\nSet\nDictionary\n\nBoolean\n\n\n\n\n6.5.2 Pandas\nPandas stores data in a dataframe. Every dataframe can have one or more variables. A variable can only contain one category (number, categorical, etc), but there can be many variables in a dataframe each of a different type.\n\n\n6.5.3 Tidy data\nPlease refer to Hadley Wickham’s paper Wickham (2014) Tidy Data or https://r4ds.had.co.nz/tidy-data.html. Both ‘long’ and ‘wide’ format can be useful and converted from one into the other.\n\n\n6.5.4 Grammar of graphics\nIf data are tidy, building plots is usually straight forward using the grammar of graphics.\nFamiliarise yourself with the grammar of graphics to build plots Wickham (2010). A plot is a graphical representation of the data. It requires a minimum of three elements:\n\na tidy dataframe\naesthetic elements\ngeometric element(s)\n\nThe dataframe should be in tidy format to allow ggplot (R) or plotnine (Python) to build the plot. The dataframe contains variables that could be numerical or categorical. The geometric element describes what type of plot is required (histogram, regression plot, box and whisker plot) and is related to the aesthetic element. The aesthetic element describes how the data is mapped on the plot. For example, a histogram only requires a x-axis, a regression plot an x- and y-axis, a box and whisker plot a categorical x-axis and a numerical y-axis. Additionally, variables can be allocated to colour, fill, size, transparancy etc. python",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Data, Storage, Backup, Databases, Dataframes</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_7.html#images",
+    "href": "chapter_7.html#images",
+    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
+    "section": "",
+    "text": "7.1.1 Formats\n\nVector\n\nScalable vector graphics, PDF\n\nRaster\n\nRAW, TIFF, BMP, PNG, JPG\nCompression",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_7.html#convolutional-networks",
+    "href": "chapter_7.html#convolutional-networks",
+    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
+    "section": "7.2 Convolutional Networks",
+    "text": "7.2 Convolutional Networks\nConvolutional Kernel Kernels Feature Identification RELU POOL",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_7.html#image-processing",
+    "href": "chapter_7.html#image-processing",
+    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
+    "section": "7.3 Image Processing",
+    "text": "7.3 Image Processing\nConverting, clipping, stain normalisation is also processing",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_7.html#stain-normalisation",
+    "href": "chapter_7.html#stain-normalisation",
+    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
+    "section": "7.4 Stain Normalisation",
+    "text": "7.4 Stain Normalisation\nMachenko",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_7.html#image-augmentation",
+    "href": "chapter_7.html#image-augmentation",
+    "title": "7  Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation",
+    "section": "7.5 Image Augmentation",
+    "text": "7.5 Image Augmentation\nRotating, flip, inverse, shift etc, to highlight features",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_3.html#labelling",
+    "href": "chapter_3.html#labelling",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
+    "section": "3.2 Labelling",
+    "text": "3.2 Labelling\n\n3.2.1 Software\n\nQuPath\nlabelImg / https://github.com/HumanSignal/labelImg (simpler)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_3.html#geojson",
+    "href": "chapter_3.html#geojson",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
+    "section": "3.3 GeoJSON",
+    "text": "3.3 GeoJSON\nFile format (open-standard), based on JSON for encoding geographic data. Rules - coordinate order: [longitude, latitude] - polygon is an array of coordinates, where the first and last are identical - supported types - Point - LineString - Polygon - MultiPoint - MultiLineString - MultiPolygon - GeometryCollection",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_3.html#annotation-formats",
+    "href": "chapter_3.html#annotation-formats",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
+    "section": "3.4 Annotation Formats",
+    "text": "3.4 Annotation Formats\n\n3.4.1 COCO\nAbsolute pixel coordinates: [xmin, ymin, width, height]\n\n\n3.4.2 Pascal VOC\nAbsolute pixel coordinates: [xmin, ymin, xmax, ymax]\n\n\n3.4.3 YOLO\nNormalised (0-1) coordinates: [xcenter, ycenter, width, height]",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_3.html#ground-truth",
+    "href": "chapter_3.html#ground-truth",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
+    "section": "3.5 Ground truth",
+    "text": "3.5 Ground truth\n\nDefined ground truth\nModel predictions",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_3.html#iou",
+    "href": "chapter_3.html#iou",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
+    "section": "3.6 IOU",
+    "text": "3.6 IOU\nIntersection over Union\n\n3.6.1 IOU threshold\n\nTrue positive (prediction &gt; iou threshold)\nFalse positive (prediction &lt; iou threshold)\nFalse negative (unmatched ground truth)\nthere are no true negatives for identifications",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
+    ]
+  },
+  {
+    "objectID": "chapter_3.html#metrics",
+    "href": "chapter_3.html#metrics",
+    "title": "3  Objects, Labelling, GeoJSON, Annotation formats",
+    "section": "3.7 Metrics",
+    "text": "3.7 Metrics\n\nPrecision (postive predictive value)\nRecall (sensitivity)\nF1 score; harmonic mean of precision and recall\nAccuracy\nConfusion matrix",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Objects, Labelling, GeoJSON, Annotation formats</span>"
     ]
   }
 ]

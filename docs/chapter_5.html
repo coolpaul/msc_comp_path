@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; Objects, Labelling, GeoJSON, Annotation formats – Msc Computational Pathology</title>
+<title>5&nbsp; Statistics, Model Evaluation – Msc Computational Pathology</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -85,7 +85,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter_5.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Objects, Labelling, GeoJSON, Annotation formats</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter_5.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Statistics, Model Evaluation</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -137,25 +137,25 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter_4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Model forming</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter_5.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Objects, Labelling, GeoJSON, Annotation formats</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Statistics, Model Evaluation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter_6.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Model forming</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Data, Storage, Backup, Databases, Dataframes</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter_7.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Statistics, Model Evaluation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -198,25 +198,17 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#objects" id="toc-objects" class="nav-link active" data-scroll-target="#objects"><span class="header-section-number">5.1</span> Objects</a></li>
-  <li><a href="#labelling" id="toc-labelling" class="nav-link" data-scroll-target="#labelling"><span class="header-section-number">5.2</span> Labelling</a>
+  <li><a href="#statistics" id="toc-statistics" class="nav-link active" data-scroll-target="#statistics"><span class="header-section-number">5.1</span> Statistics</a></li>
+  <li><a href="#model-evaluation" id="toc-model-evaluation" class="nav-link" data-scroll-target="#model-evaluation"><span class="header-section-number">5.2</span> Model evaluation</a>
   <ul class="collapse">
-  <li><a href="#software" id="toc-software" class="nav-link" data-scroll-target="#software"><span class="header-section-number">5.2.1</span> Software</a></li>
+  <li><a href="#ground-truth" id="toc-ground-truth" class="nav-link" data-scroll-target="#ground-truth"><span class="header-section-number">5.2.1</span> Ground Truth</a></li>
+  <li><a href="#iou" id="toc-iou" class="nav-link" data-scroll-target="#iou"><span class="header-section-number">5.2.2</span> IOU</a></li>
+  <li><a href="#performance-metrics" id="toc-performance-metrics" class="nav-link" data-scroll-target="#performance-metrics"><span class="header-section-number">5.2.3</span> Performance metrics</a></li>
+  <li><a href="#roc-curve" id="toc-roc-curve" class="nav-link" data-scroll-target="#roc-curve"><span class="header-section-number">5.2.4</span> ROC curve</a></li>
+  <li><a href="#other-metrics" id="toc-other-metrics" class="nav-link" data-scroll-target="#other-metrics"><span class="header-section-number">5.2.5</span> Other metrics</a></li>
+  <li><a href="#confidence-intervals" id="toc-confidence-intervals" class="nav-link" data-scroll-target="#confidence-intervals"><span class="header-section-number">5.2.6</span> Confidence intervals</a></li>
   </ul></li>
-  <li><a href="#geojson" id="toc-geojson" class="nav-link" data-scroll-target="#geojson"><span class="header-section-number">5.3</span> GeoJSON</a></li>
-  <li><a href="#annotation-formats" id="toc-annotation-formats" class="nav-link" data-scroll-target="#annotation-formats"><span class="header-section-number">5.4</span> Annotation Formats</a>
-  <ul class="collapse">
-  <li><a href="#coco" id="toc-coco" class="nav-link" data-scroll-target="#coco"><span class="header-section-number">5.4.1</span> COCO</a></li>
-  <li><a href="#pascal-voc" id="toc-pascal-voc" class="nav-link" data-scroll-target="#pascal-voc"><span class="header-section-number">5.4.2</span> Pascal VOC</a></li>
-  <li><a href="#yolo" id="toc-yolo" class="nav-link" data-scroll-target="#yolo"><span class="header-section-number">5.4.3</span> YOLO</a></li>
-  </ul></li>
-  <li><a href="#ground-truth" id="toc-ground-truth" class="nav-link" data-scroll-target="#ground-truth"><span class="header-section-number">5.5</span> Ground truth</a></li>
-  <li><a href="#iou" id="toc-iou" class="nav-link" data-scroll-target="#iou"><span class="header-section-number">5.6</span> IOU</a>
-  <ul class="collapse">
-  <li><a href="#iou-threshold" id="toc-iou-threshold" class="nav-link" data-scroll-target="#iou-threshold"><span class="header-section-number">5.6.1</span> IOU threshold</a></li>
-  </ul></li>
-  <li><a href="#metrics" id="toc-metrics" class="nav-link" data-scroll-target="#metrics"><span class="header-section-number">5.7</span> Metrics</a></li>
-  <li><a href="#excercise" id="toc-excercise" class="nav-link" data-scroll-target="#excercise"><span class="header-section-number">5.8</span> Excercise</a></li>
+  <li><a href="#excercise" id="toc-excercise" class="nav-link" data-scroll-target="#excercise"><span class="header-section-number">5.3</span> Excercise</a></li>
   </ul>
 </nav>
     </div>
@@ -225,7 +217,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Objects, Labelling, GeoJSON, Annotation formats</span></h1>
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Statistics, Model Evaluation</span></h1>
 </div>
 
 
@@ -242,78 +234,99 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Date: MONDAY, 2027-02-08</strong></p>
+<p><strong>Date: MONDAY, 2027-02-01</strong></p>
 <p><strong>Time: 12:30 - 17:00</strong></p>
 <p><strong>Location: Room 427, PC Lab 3, Institute Of Education, 20 Bedford Way, London WC1H</strong></p>
 <p><strong>Computer Practical</strong></p>
 <p><strong><em>Prof.&nbsp;Paul Cool, Prof.&nbsp;Adrienne Falanagan and Dr.&nbsp;A M Mahedi Hasan</em></strong></p>
-<section id="objects" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="objects"><span class="header-section-number">5.1</span> Objects</h2>
-<p><a href="images/classify_localise_segment.jpg">Types</a></p>
-</section>
-<section id="labelling" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="labelling"><span class="header-section-number">5.2</span> Labelling</h2>
-<section id="software" class="level3" data-number="5.2.1">
-<h3 data-number="5.2.1" class="anchored" data-anchor-id="software"><span class="header-section-number">5.2.1</span> Software</h3>
+<section id="statistics" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="statistics"><span class="header-section-number">5.1</span> Statistics</h2>
 <ul>
-<li><a href="https://qupath.github.io/">QuPath</a></li>
-<li><a href="https://pypi.org/project/labelImg/">labelImg</a> / <a href="https://github.com/HumanSignal/labelImg" class="uri">https://github.com/HumanSignal/labelImg</a> (simpler)</li>
+<li>statistical test</li>
+<li>test statistic</li>
+<li>p value is probability the test statistic takes a more extreme value</li>
+<li>accept or reject null hypothesis</li>
+</ul>
+<p>Check out paper on <a href="https://pcool.dyndns.org/index.php/p-values-confidence-intervals-their-use-and-abuse/">p values</a></p>
+</section>
+<section id="model-evaluation" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="model-evaluation"><span class="header-section-number">5.2</span> Model evaluation</h2>
+<section id="ground-truth" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="ground-truth"><span class="header-section-number">5.2.1</span> Ground Truth</h3>
+<p>What is correct?</p>
+</section>
+<section id="iou" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="iou"><span class="header-section-number">5.2.2</span> IOU</h3>
+<ul>
+<li>IOU (intersection over Union)</li>
+<li>mean Average Precision (MAP)</li>
 </ul>
 </section>
-</section>
-<section id="geojson" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="geojson"><span class="header-section-number">5.3</span> GeoJSON</h2>
-<p>File format (open-standard), based on JSON for encoding geographic data. Rules - coordinate order: [longitude, latitude] - polygon is an array of coordinates, where the first and last are identical - supported types - Point - LineString - Polygon - MultiPoint - MultiLineString - MultiPolygon - GeometryCollection</p>
-</section>
-<section id="annotation-formats" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="annotation-formats"><span class="header-section-number">5.4</span> Annotation Formats</h2>
-<section id="coco" class="level3" data-number="5.4.1">
-<h3 data-number="5.4.1" class="anchored" data-anchor-id="coco"><span class="header-section-number">5.4.1</span> COCO</h3>
-<p>Absolute pixel coordinates: [xmin, ymin, width, height]</p>
-</section>
-<section id="pascal-voc" class="level3" data-number="5.4.2">
-<h3 data-number="5.4.2" class="anchored" data-anchor-id="pascal-voc"><span class="header-section-number">5.4.2</span> Pascal VOC</h3>
-<p>Absolute pixel coordinates: [xmin, ymin, xmax, ymax]</p>
-</section>
-<section id="yolo" class="level3" data-number="5.4.3">
-<h3 data-number="5.4.3" class="anchored" data-anchor-id="yolo"><span class="header-section-number">5.4.3</span> YOLO</h3>
-<p>Normalised (0-1) coordinates: [xcenter, ycenter, width, height]</p>
-</section>
-</section>
-<section id="ground-truth" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="ground-truth"><span class="header-section-number">5.5</span> Ground truth</h2>
+<section id="performance-metrics" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="performance-metrics"><span class="header-section-number">5.2.3</span> Performance metrics</h3>
 <ul>
-<li>Defined ground truth</li>
-<li>Model predictions</li>
-</ul>
-</section>
-<section id="iou" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="iou"><span class="header-section-number">5.6</span> IOU</h2>
-<p>Intersection over Union</p>
-<section id="iou-threshold" class="level3" data-number="5.6.1">
-<h3 data-number="5.6.1" class="anchored" data-anchor-id="iou-threshold"><span class="header-section-number">5.6.1</span> IOU threshold</h3>
-<ul>
-<li>True positive (prediction &gt; iou threshold)</li>
-<li>False positive (prediction &lt; iou threshold)</li>
-<li>False negative (unmatched ground truth)</li>
-<li><em>there are no true negatives for identifications</em></li>
-</ul>
-</section>
-</section>
-<section id="metrics" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="metrics"><span class="header-section-number">5.7</span> Metrics</h2>
-<ul>
-<li>Precision (postive predictive value)</li>
-<li>Recall (sensitivity)</li>
-<li>F1 score; harmonic mean of precision and recall</li>
 <li>Accuracy</li>
-<li>Confusion matrix</li>
+<li>Precison (positive predictive value)</li>
+<li>Recall (sensitivity)</li>
+<li>No specificity in object detection!</li>
 </ul>
+<p>In object detection: TP, FP and FN, but no TN! - dependent on - confidence - object overlap (50%, or more)</p>
+<p>F1: harmonic mean precision and recall F2: more importance on recall</p>
 </section>
-<section id="excercise" class="level2" data-number="5.8">
-<h2 data-number="5.8" class="anchored" data-anchor-id="excercise"><span class="header-section-number">5.8</span> Excercise</h2>
-<p>Using the image_patch.jpg image in the <a href="https://github.com/coolpaul/msc_comp_path/tree/main/data/image_patch">image_patch</a> directory, crop the image from center point (1150, 1500) to 550 pixels in both directions. Also, crop the corresponding yolo boxes in ground_truth.txt and predictions.txt and save the files (ground_truth_crop.txt, predictions_crop.txt). This should give you eight box coordinates in the ground_truth_crop.txt file and seven in the predictions_crop.txt file. Show the cropped image with the ground_truth boxes in green and the prediction boxes in yellow.</p>
-<p>Convert the yolo boxes of the ground truth to Pascal format. Using the Pascal format and an IOU threshold of 0.5, count the true positives, false positives and false negatives. Finally, calculate the precision, recall, F1 score and accuracy.</p>
+<section id="roc-curve" class="level3" data-number="5.2.4">
+<h3 data-number="5.2.4" class="anchored" data-anchor-id="roc-curve"><span class="header-section-number">5.2.4</span> ROC curve</h3>
+<p>Explain and can be used to set the best confidence level</p>
+</section>
+<section id="other-metrics" class="level3" data-number="5.2.5">
+<h3 data-number="5.2.5" class="anchored" data-anchor-id="other-metrics"><span class="header-section-number">5.2.5</span> Other metrics</h3>
+<p>For numerical performance: RMSE</p>
+</section>
+<section id="confidence-intervals" class="level3" data-number="5.2.6">
+<h3 data-number="5.2.6" class="anchored" data-anchor-id="confidence-intervals"><span class="header-section-number">5.2.6</span> Confidence intervals</h3>
+<p>Not a probability!</p>
+</section>
+</section>
+<section id="excercise" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="excercise"><span class="header-section-number">5.3</span> Excercise</h2>
+<p>Load the <strong>best</strong> YOLO model that was saved in <a href="./chapter_4.html">chapter 4</a> and create predictions with model.predict() on the test set as defined in <a href="./chapter_4.html">chapter 4</a>.</p>
+<ul>
+<li>Save the prediction images</li>
+<li>Calculate the performance metrics on the test set (recall, precision and F1 score)</li>
+<li>Using the model, identify the neutrophils in the <a href="https://github.com/coolpaul/msc_comp_path/tree/main/data/image_patch">image_patch</a>
+<ul>
+<li>on the whole image</li>
+<li>using a ‘sliding window’ technique
+<ul>
+<li>tile size of 96</li>
+<li>stride of 96</li>
+<li>confidence threshold of 0.9</li>
+<li>iou threshold of 0.2</li>
+</ul></li>
+<li>with SAHI <a href="https://github.com/obss/SAHI">sliced Aided Hyper Inference</a>
+<ul>
+<li>slice height = 80</li>
+<li>slice width = 80</li>
+<li>overlap_weight_ratio = 20</li>
+<li>overlap_height_ratio = 20</li>
+<li>non maxmimum supressing</li>
+<li>postprocess_match_metric = “IOU”</li>
+<li>postprocess_match_threshold = 0.30</li>
+</ul></li>
+</ul></li>
+<li>Comment on model performance</li>
+<li>How can the model be improved?</li>
+<li>Demonstration / interaction to use DINO
+<ul>
+<li>model_id = “IDEA-Research/grounding-dino-base”</li>
+<li>processor = AutoProcessor.from_pretrained(model_id)</li>
+<li>model = AutoModelForZeroShotObjectDetection.from_pretrained(model_id)</li>
+<li>device = “mps” if torch.backends.mps.is_available() else “cpu”</li>
+<li>model.to(device)</li>
+<li>text_prompt = “neutrophil . white blood cell . cell with multi-lobed dark purple nucleus . polymorphonuclear leukocyte .”</li>
+<li>conf_threshold = 0.1</li>
+<li>inference_slicer</li>
+</ul></li>
+</ul>
 
 
 </section>
@@ -721,13 +734,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./chapter_4.html" class="pagination-link" aria-label="Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Images, Objects, Convolutional Networks, Processing, Normalization, Augmentation</span></span>
+      <a href="./chapter_4.html" class="pagination-link" aria-label="Model forming">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Model forming</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./chapter_6.html" class="pagination-link" aria-label="Model forming">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Model forming</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./chapter_6.html" class="pagination-link" aria-label="Data, Storage, Backup, Databases, Dataframes">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Data, Storage, Backup, Databases, Dataframes</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
